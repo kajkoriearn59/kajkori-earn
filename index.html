@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>কাজ করি Earn</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#eef7ee;padding:16px 16px 90px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 2px 10px #0001}
+h1{color:#159947}.green{background:linear-gradient(135deg,#19b957,#07853a);color:#fff}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#16a34a;color:#fff;font-size:16px;margin:6px 0}
+input{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;margin:6px 0}
+.page{display:none}.page.active{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 10px #0002}
+nav button{background:none;color:#333;font-size:13px}nav button.on{color:#16a34a;font-weight:bold}
+.big{font-size:34px;font-weight:bold}.row{display:flex;justify-content:space-between}
+</style></head><body>
+<div id="home" class="page active">
+<h1>🦜 কাজ করি Earn</h1>
+<div class="card green"><div>মোট আয়</div><div class="big">৳<span class="bal">0</span></div>
+<div class="row"><span>রেফার: <b>0</b></span><span>আজকের অ্যাড: <b id="ads">0</b>/15</span></div></div>
+<div class="card"><h3>🎬 অ্যাড দেখে আয় করো</h3><p>প্রতি অ্যাডে ৳2, দিনে 15টা</p>
+<button onclick="watchAd()">অ্যাড দেখো</button></div>
+<div class="card"><h3>🎁 ডেইলি বোনাস</h3><p>প্রতিদিন ৳3</p>
+<button onclick="daily()">বোনাস নাও</button></div>
+<div class="card"><h3>✅ মাইক্রো টাস্ক</h3><p>Telegram চ্যানেলে জয়েন করলে ৳10</p>
+<button onclick="go2('taskp')">টাস্ক করো</button></div>
+</div>
+<div id="earn" class="page"><h1>🎬 অ্যাড দেখো</h1>
+<div class="card"><h3>Monetag</h3><button onclick="watchAd()">দেখো ৳2</button></div>
+<div class="card"><h3>Gigapub</h3><button onclick="watchAd()">দেখো ৳2</button></div>
+<div class="card"><h3>Adsgram</h3><button onclick="watchAd()">দেখো ৳2</button></div>
+<div class="card"><h3>Adsterra</h3><button onclick="watchAd()">দেখো ৳2</button></div></div>
+<div id="taskp" class="page"><h1>✅ মাইক্রো টাস্ক</h1>
+<div class="card"><h3>Telegram জয়েন</h3><p>জয়েন কইরা স্ক্রিনশট প্রমাণ দাও, পাইবা ৳10</p>
+<input type="file" accept="image/*"><button onclick="task()">প্রমাণ জমা দাও</button></div></div>
+<div id="refer" class="page"><h1>👥 রেফার করো</h1>
+<div class="card"><p>লেভেল 1: 8%<br>লেভেল 2: 5%<br>লেভেল 3: 3%</p>
+<input id="reflink" readonly><button onclick="copyRef()">লিংক কপি করো</button></div></div>
+<div id="profile" class="page"><h1>👤 প্রোফাইল</h1>
+<div class="card"><p>নাম: <b id="name">User</b></p><p>ব্যালেন্স: ৳<span class="bal">0</span></p></div>
+<div class="card"><h3>💸 উইথড্র</h3><p>সর্বনিম্ন ৳100, শুধু bKash</p>
+<input id="number" placeholder="bKash নম্বর">
+<input id="amount" type="number" placeholder="পরিমাণ">
+<button onclick="withdraw()">উইথড্র রিকোয়েস্ট পাঠাও</button></div></div>
+<nav>
+<button class="on" onclick="go('home',this)">🏠<br>হোম</button>
+<button onclick="go('earn',this)">🎬<br>অ্যাড</button>
+<button onclick="go('taskp',this)">✅<br>টাস্ক</button>
+<button onclick="go('refer',this)">👥<br>রেফার</button>
+<button onclick="go('profile',this)">👤<br>প্রোফাইল</button>
+</nav>
+<script>
+let tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+let today=new Date().toDateString();
+if(localStorage.day!=today){localStorage.day=today;localStorage.ads=0}
+let bal=+localStorage.bal||0,ads=+localStorage.ads||0;
+let user=tg?.initDataUnsafe?.user;
+document.getElementById('name').textContent=user?.first_name||'User';
+document.getElementById('reflink').value='https://t.me/kajkori_earn_bot?start='+(user?.id||'');
+function show(){document.querySelectorAll('.bal').forEach(e=>e.textContent=bal);
+document.getElementById('ads').textContent=ads;localStorage.bal=bal;localStorage.ads=ads}
+function go(id,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function go2(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active')}
+function watchAd(){if(ads>=15)return alert('আজকের 15টা শেষ');ads++;bal+=2;show();alert('৳2 যোগ হইছে')}
+function daily(){if(localStorage.daily==today)return alert('আজকের বোনাস নেওয়া হইছে');
+localStorage.daily=today;bal+=3;show();alert('৳3 বোনাস যোগ হইছে')}
+function task(){bal+=10;show();alert('টাস্ক জমা হইছে, ৳10 যোগ হইছে')}
+function copyRef(){navigator.clipboard.writeText(document.getElementById('reflink').value);alert('কপি হইছে')}
+function withdraw(){let a=+document.getElementById('amount').value;
+let n=document.getElementById('number').value;
+if(n.length<11)return alert('ঠিক bKash নম্বর দাও');
+if(a<100)return alert('সর্বনিম্ন ৳100');if(a>bal)return alert('ব্যালেন্স কম');
+bal-=a;show();alert('bKash উইথড্র রিকোয়েস্ট পাঠানো হইছে')}
+show();
+</script></body></html>
