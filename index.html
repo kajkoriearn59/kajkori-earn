@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KajKori Earn</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script><style>
 *{box-sizing:border-box}body{font-family:sans-serif;background:#eef7f0;margin:0;padding-bottom:78px;color:#222}
 .head{background:linear-gradient(135deg,#12b76a,#078a4c);color:#fff;padding:22px 16px;border-radius:0 0 24px 24px}
 .head h1{margin:0;font-size:26px}.head p{margin:5px 0 0;opacity:.9}
@@ -24,7 +24,8 @@ input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-r
 </style>
 </head>
 <body>
-<div class="head"><h1>💰 KajKori Earn</h1><p>অ্যাড দেখুন, টাকা আয় করুন</p></div>
+<div class="h যে
+  ead"><h1>💰 KajKori Earn</h1><p>অ্যাড দেখুন, টাকা আয় করুন</p></div>
 
 <div id="home" class="page on">
 <div class="card"><div>মোট আয়</div><div class="bal">৳<span id="bal">0.00</span></div><div>আজকের আয়: ৳<span id="today">0.00</span></div></div>
@@ -75,6 +76,7 @@ function task(b){let t=b.innerText;bal+=parseFloat(t.replace('৳',''));b.disabl
 function copyLink(){navigator.clipboard.writeText(link.value);alert('কপি হইছে')}
 function withdraw(){let a=+amount.value;if(a<100)return alert('সর্বনিম্ন ৳100');if(a>bal)return alert('ব্যালেন্স কম');if(!number.value)return alert('নম্বর দেন');alert('উইথড্র রিকোয়েস্ট পাঠানো হইছে')}
 show();
+  const AdController=window.Adsgram.init({blockId:"69080"});window.show_69080=()=>AdController.show();
 </script>
 </body>
 </html>
