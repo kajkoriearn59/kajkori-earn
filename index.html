@@ -64,7 +64,7 @@ document.getElementById(id).classList.add('active');
 document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
 function go2(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active')}
-function watchAd(){if(ads>=15)return alert('আজকের 15টা শেষ');ads++;bal+=2;show();alert('৳2 যোগ হইছে')}
+function watchAd(){if(ads>=100)return alert('আজকের ১০০টা অ্যাড শেষ');let f=Object.keys(window).find(k=>k.startsWith('show_'));if(!f)return alert('অ্যাড লোড হয় নাই, একটু পরে চেষ্টা করো');window[f]().then(()=>{bal+=0.10;ads++;show();alert('১০ পয়সা যোগ হইছে')}).catch(()=>alert('অ্যাড শেষ করো নাই'))}
 function daily(){if(localStorage.daily==today)return alert('আজকের বোনাস নেওয়া হইছে');
 localStorage.daily=today;bal+=3;show();alert('৳3 বোনাস যোগ হইছে')}
 function task(){bal+=10;show();alert('টাস্ক জমা হইছে, ৳10 যোগ হইছে')}
