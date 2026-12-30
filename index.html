@@ -3,56 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>আয় করো</title>
+<title>KajKori Earn</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-body{font-family:sans-serif;background:#f4f6f8;margin:0;padding:16px}
-.card{background:#fff;border-radius:16px;padding:18px;margin:12px 0;text-align:center;box-shadow:0 2px 8px #0001}
-.big{font-size:34px;font-weight:bold;color:#19b957}
-button{background:#19b957;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:17px;font-weight:bold;width:100%}
+*{box-sizing:border-box}body{font-family:sans-serif;background:#eef7f0;margin:0;padding-bottom:78px;color:#222}
+.head{background:linear-gradient(135deg,#12b76a,#078a4c);color:#fff;padding:22px 16px;border-radius:0 0 24px 24px}
+.head h1{margin:0;font-size:26px}.head p{margin:5px 0 0;opacity:.9}
+.card{background:#fff;border-radius:18px;padding:18px;margin:14px;box-shadow:0 3px 12px #0001}
+.bal{font-size:36px;font-weight:bold;color:#078a4c}
+.row{display:flex;gap:12px}.row .card{flex:1;margin:14px 0;text-align:center}
+.wrap{margin:0 14px}
+button{background:#12b76a;color:#fff;border:0;border-radius:13px;padding:14px;width:100%;font-size:17px;font-weight:bold}
+input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:11px;font-size:16px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 12px #0002}
+.nav div{flex:1;text-align:center;padding:10px 2px;font-size:12px;cursor:pointer}
+.nav b{display:block;font-size:21px}
+.page{display:none}.page.on{display:block}
+.task{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:13px 0}
+.task button{width:auto;padding:9px 15px;font-size:14px}
 </style>
 </head>
 <body>
-<div class="card">
-<div>মোট আয়</div>
-<div class="big">৳<span id="bal">0.00</span></div>
-<div>আজকের অ্যাড: <b id="ads">0</b>/100</div>
+<div class="head"><h1>💰 KajKori Earn</h1><p>অ্যাড দেখুন, টাকা আয় করুন</p></div>
+
+<div id="home" class="page on">
+<div class="card"><div>মোট আয়</div><div class="bal">৳<span id="bal">0.00</span></div><div>আজকের আয়: ৳<span id="today">0.00</span></div></div>
+<div class="wrap"><div class="row">
+<div class="card">🎬<br><b id="ads">0/100</b><br>আজকের অ্যাড</div>
+<div class="card">🪙<br><b>১০ পয়সা</b><br>প্রতি অ্যাডে</div>
+</div></div>
+<div class="card"><h3>🎬 অ্যাড দেখে আয় করুন</h3><p>দিনে ১০০টা অ্যাড, প্রতি অ্যাডে ১০ পয়সা</p><button onclick="watchAd()">▶️ অ্যাড দেখুন</button></div>
 </div>
-<div class="card">
-<h3>🎬 অ্যাড দেখে আয় করো</h3>
-<p>প্রতি অ্যাডে ১০ পয়সা, দিনে ১০০টা</p>
-<button onclick="watchAd()">অ্যাড দেখো</button>
+
+<div id="tasks" class="page"><div class="card"><h3>📋 টাস্ক</h3>
+<div class="task"><span>Telegram চ্যানেলে জয়েন</span><button onclick="task(this)">৳2</button></div>
+<div class="task"><span>বন্ধুকে শেয়ার করুন</span><button onclick="task(this)">৳1</button></div>
+</div></div>
+
+<div id="refer" class="page"><div class="card"><h3>👥 রেফার করুন</h3><p>বন্ধু জয়েন করলে বোনাস পাবেন</p><input id="link" readonly><button onclick="copyLink()">লিংক কপি করুন</button></div></div>
+
+<div id="withdraw" class="page"><div class="card"><h3>💸 টাকা তুলুন</h3><p>সর্বনিম্ন ৳100</p>
+<select id="method"><option>বিকাশ</option><option>নগদ</option><option>রকেট</option></select>
+<input id="number" placeholder="মোবাইল নম্বর"><input id="amount" type="number" placeholder="টাকার পরিমাণ">
+<button onclick="withdraw()">উইথড্র করুন</button></div></div>
+
+<div id="profile" class="page"><div class="card"><h3>👤 প্রোফাইল</h3><p id="user">Telegram User</p><p>মোট আয়: ৳<span id="bal2">0.00</span></p></div></div>
+
+<div class="nav">
+<div onclick="go('home')"><b>🏠</b>Home</div>
+<div onclick="go('tasks')"><b>📋</b>Tasks</div>
+<div onclick="go('refer')"><b>👥</b>Refer</div>
+<div onclick="go('withdraw')"><b>💸</b>Withdraw</div>
+<div onclick="go('profile')"><b>👤</b>Profile</div>
 </div>
-<div class="card">
-<h3>💸 টাকা তোলো</h3>
-<p>৳100 হইলে বিকাশে তুলতে পারবা</p>
-<button onclick="withdraw()">টাকা তোলো</button>
-</div>
+
 <script>
-let bal=parseFloat(localStorage.getItem('bal')||0);
-let ads=parseInt(localStorage.getItem('ads')||0);
-let day=localStorage.getItem('day');
-let today=new Date().toDateString();
-if(day!==today){ads=0;localStorage.setItem('day',today)}
-function show(){
-document.getElementById('bal').innerText=bal.toFixed(2);
-document.getElementById('ads').innerText=ads;
-localStorage.setItem('bal',bal);
-localStorage.setItem('ads',ads);
-}
-function watchAd(){
-if(ads>=100)return alert('আজকের ১০০টা অ্যাড শেষ');
+let bal=+localStorage.getItem('bal')||0,ads=+localStorage.getItem('ads')||0,todayEarn=+localStorage.getItem('todayEarn')||0;
+if(localStorage.getItem('day')!==new Date().toDateString()){ads=0;todayEarn=0;localStorage.setItem('day',new Date().toDateString())}
+let tg=window.Telegram?.WebApp;tg?.ready();
+if(tg?.initDataUnsafe?.user)document.getElementById('user').innerText=tg.initDataUnsafe.user.first_name;
+document.getElementById('link').value=location.href;
+function show(){balEl.innerText=bal.toFixed(2);bal2.innerText=bal.toFixed(2);today.innerText=todayEarn.toFixed(2);adsEl.innerText=ads+'/100';
+localStorage.setItem('bal',bal);localStorage.setItem('ads',ads);localStorage.setItem('todayEarn',todayEarn)}
+let balEl=document.getElementById('bal'),adsEl=document.getElementById('ads');
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on')}
+function watchAd(){if(ads>=100)return alert('আজকের ১০০টা অ্যাড শেষ');
 let f=Object.keys(window).find(k=>k.startsWith('show_'));
 if(!f)return alert('অ্যাড এখনো বসানো হয় নাই');
-window[f]().then(()=>{
-bal+=0.10;ads++;show();
-alert('১০ পয়সা যোগ হইছে');
-}).catch(()=>alert('অ্যাড শেষ করো নাই'));
-}
-function withdraw(){
-if(bal<100)return alert('আগে ৳100 জমাও, এখন আছে ৳'+bal.toFixed(2));
-alert('উইথড্রর জন্য অ্যাডমিনরে মেসেজ দাও');
-}
+window[f]().then(()=>{bal+=0.10;todayEarn+=0.10;ads++;show();alert('১০ পয়সা যোগ হইছে')}).catch(()=>alert('অ্যাড শেষ করেন নাই'))}
+function task(b){let t=b.innerText;bal+=parseFloat(t.replace('৳',''));b.disabled=true;b.innerText='হইছে';show()}
+function copyLink(){navigator.clipboard.writeText(link.value);alert('কপি হইছে')}
+function withdraw(){let a=+amount.value;if(a<100)return alert('সর্বনিম্ন ৳100');if(a>bal)return alert('ব্যালেন্স কম');if(!number.value)return alert('নম্বর দেন');alert('উইথড্র রিকোয়েস্ট পাঠানো হইছে')}
 show();
 </script>
 </body>
